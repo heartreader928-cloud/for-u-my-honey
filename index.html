@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favorite Person ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* BODY BACKGROUND */
+body{
+  background: radial-gradient(circle at top, #ff5f9e, #0b0b0b 65%);
+  color:#fff;
+  overflow:hidden;
+}
+
+/* GLOW OVERLAY (NO CLICK BLOCK) */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background: radial-gradient(circle at bottom, rgba(255,105,180,0.25), transparent 60%);
+  pointer-events:none;
+}
+
+/* PAGE */
+.page{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:26px;
+  opacity:0;
+  transform:scale(1.05);
+  transition:0.6s ease;
+  pointer-events:auto;
+}
+.page.active{
+  opacity:1;
+  transform:scale(1);
+}
+
+/* TEXT */
+h1{
+  font-size:26px;
+  margin-bottom:12px;
+}
+p{
+  font-size:16px;
+  line-height:1.6;
+  opacity:0.95;
+}
+
+/* BUTTON */
+button{
+  margin-top:30px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:#fff;
+  font-size:15px;
+  cursor:pointer;
+  box-shadow:0 0 18px rgba(255,77,109,0.6);
+  transition:0.2s ease;
+}
+button:active{
+  transform:scale(0.95);
+}
+
+/* REAL CAT STICKERS */
+.cat{
+  position:absolute;
+  width:78px;
+  height:auto;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
+  pointer-events:none;
+}
+
+/* FLOATING HEARTS (NO CLICK BLOCK) */
+.heart{
+  position:absolute;
+  font-size:18px;
+  opacity:0.6;
+  animation: hearts 7s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes float{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-14px); }
+}
+@keyframes hearts{
+  0%{ transform:translateY(0); opacity:0; }
+  20%{opacity:1;}
+  100%{ transform:translateY(-120vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEART EFFECT -->
+<div class="heart" style="left:20%; animation-delay:0s;">❤️</div>
+<div class="heart" style="left:50%; animation-delay:2s;">💖</div>
+<div class="heart" style="left:75%; animation-delay:4s;">💕</div>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <img src="cat1.png" class="cat" style="top:8%; left:10%;">
+  <img src="cat2.png" class="cat" style="bottom:12%; right:15%;">
+  <h1>Hey You ❤️</h1>
+  <p>
+    I don’t know the perfect way to start this,<br>
+    but I know one thing for sure.<br>
+    You are someone truly special to me,<br>
+    and this little surprise is just for you.
+  </p>
+  <button onclick="nextPage()">Next</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <img src="cat3.png" class="cat" style="top:10%; right:12%;">
+  <img src="cat1.png" class="cat" style="bottom:14%; left:14%;">
+  <h1>You Make Me Smile</h1>
+  <p>
+    No matter how hard my day goes,<br>
+    one message from you changes everything.<br>
+    Your presence brings comfort and warmth,<br>
+    and my heart feels lighter because of you.
+  </p>
+  <button onclick="nextPage()">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <img src="cat2.png" class="cat" style="top:10%; left:15%;">
+  <img src="cat4.png" class="cat" style="bottom:14%; right:18%;">
+  <h1>Little Moments</h1>
+  <p>
+    It’s the late-night talks and silly laughs,<br>
+    the random moments we never planned.<br>
+    These small memories mean the most to me,<br>
+    and I keep them safe in my heart.
+  </p>
+  <button onclick="nextPage()">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <img src="cat3.png" class="cat" style="top:10%; right:18%;">
+  <img src="cat1.png" class="cat" style="bottom:14%; left:14%;">
+  <h1>You’re My Safe Place</h1>
+  <p>
+    With you, I can be completely myself.<br>
+    No pretending, no fear, no pressure.<br>
+    You make everything feel calm and right,<br>
+    like I finally found where I belong.
+  </p>
+  <button onclick="nextPage()">Next</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <img src="cat4.png" class="cat" style="top:12%; left:15%;">
+  <img src="cat2.png" class="cat" style="bottom:14%; right:15%;">
+  <h1>Stay With Me ❤️</h1>
+  <p>
+    I don’t promise perfection or fairy tales,<br>
+    but I promise honesty and real effort.<br>
+    Not just today, not just for now,<br>
+    but in every tomorrow, I choose you.
+  </p>
+</div>
+
+<script>
+let index = 0;
+const pages = document.querySelectorAll('.page');
+
+function nextPage(){
+  pages[index].classList.remove('active');
+  index++;
+  if(index < pages.length){
+    pages[index].classList.add('active');
+  }
+}
+</script>
+
+</body>
+  </html>
